@@ -1,10 +1,11 @@
 /**
  * create a symlink from our @tapjs/core into the plugin dir's node_modules
  */
-import { readlinkSync, symlinkSync } from 'fs';
+import { readlinkSync } from 'fs';
 import { mkdirpSync } from 'mkdirp';
 import { dirname, resolve } from 'path';
 import { rimrafSync } from 'rimraf';
+import { linkDir } from './link-dir.js';
 const readLink = (pluginCore) => {
     try {
         return readlinkSync(pluginCore);
@@ -18,7 +19,7 @@ export const setPluginCoreLink = (pluginDir, core) => {
     if (target !== core) {
         rimrafSync(pluginCore);
         mkdirpSync(dirname(pluginCore));
-        symlinkSync(core, pluginCore);
+        linkDir(core, pluginCore);
     }
 };
 //# sourceMappingURL=set-plugin-core-link.js.map

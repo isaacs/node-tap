@@ -8,6 +8,7 @@ const fs_1 = require("fs");
 const mkdirp_1 = require("mkdirp");
 const path_1 = require("path");
 const rimraf_1 = require("rimraf");
+const link_dir_js_1 = require("./link-dir.js");
 const readLink = (pluginCore) => {
     try {
         return (0, fs_1.readlinkSync)(pluginCore);
@@ -21,7 +22,7 @@ const setPluginCoreLink = (pluginDir, core) => {
     if (target !== core) {
         (0, rimraf_1.rimrafSync)(pluginCore);
         (0, mkdirp_1.mkdirpSync)((0, path_1.dirname)(pluginCore));
-        (0, fs_1.symlinkSync)(core, pluginCore);
+        (0, link_dir_js_1.linkDir)(core, pluginCore);
     }
 };
 exports.setPluginCoreLink = setPluginCoreLink;
