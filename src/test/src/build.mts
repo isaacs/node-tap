@@ -2,7 +2,7 @@ import { globSync } from 'glob'
 import { ConfigOption, isConfigOption } from 'jackspeak'
 import { mkdirp } from 'mkdirp'
 import { spawnSync } from 'node:child_process'
-import { readFileSync, symlinkSync, writeFileSync } from 'node:fs'
+import { readFileSync, writeFileSync } from 'node:fs'
 import { lstat } from 'node:fs/promises'
 import { createRequire } from 'node:module'
 import { basename, dirname, relative, resolve } from 'node:path'
@@ -11,6 +11,7 @@ import { findPackageJson } from 'package-json-from-dist'
 import { resolveImportSync } from 'resolve-import/resolve-import-sync'
 import { rimrafSync } from 'rimraf'
 import { walkUp } from 'walk-up-path'
+import { linkDir } from './link-dir.js'
 import { setPluginCoreLink } from './set-plugin-core-link.js'
 import { setPluginPackageJson } from './set-plugin-package-json.js'
 
@@ -77,7 +78,7 @@ const dirNM = resolve(dir, 'node_modules')
 rimrafSync(dirNM)
 mkdirp.sync(dir)
 // link the node_modules so it can find all installed plugins
-symlinkSync(relative(dir, resolve(pluginDir, 'node_modules')), dirNM)
+linkDir(relative(dir, resolve(pluginDir, 'node_modules')), dirNM)
 
 mkdirp.sync(resolve(dir, 'src'))
 mkdirp.sync(resolve(dir, 'scripts'))
